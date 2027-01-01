@@ -220,7 +220,8 @@ func main() {
 	if len(os.Args) == 2 && os.Args[1] == "--lab-panel" {
 		address = "127.0.0.1:8713"
 	}
-	if len(os.Args) == 2 && os.Args[1] == "--cloud-demo" {
+	fleetEnabled := len(os.Args) == 3 && os.Args[1] == "--cloud-demo" && os.Args[2] == "--fleet-04285"
+	if fleetEnabled || len(os.Args) == 2 && os.Args[1] == "--cloud-demo" {
 		cloudDemo = true
 		port := os.Getenv("PORT")
 		if port == "" {
@@ -241,5 +242,8 @@ func main() {
 		}()
 	}
 	server := http.Server{Addr: address, Handler: http.HandlerFunc(handler), ReadHeaderTimeout: 5 * time.Second}
+	if fleetEnabled {
+		go publishFleet()
+	}
 	fmt.Println(server.ListenAndServe())
 }

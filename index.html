@@ -15,6 +15,12 @@
 <section class="panel session"><div class="head"><span id="sentTitle">Рассчитано</span><small id="dest">Локальный расчёт</small></div><b id="sent">0</b><div class="head"><small>Макс. разброс, мс</small><span id="spread">—</span></div><div class="scale"><em id="needle"></em></div><div class="head"><small>0</small><small id="limit"></small></div></section>
 <section class="panel bars"><div class="head"><span>Отклонение от номинала</span><small id="barUnit"></small></div><canvas id="bars" aria-label="Разница с номиналом по времени"></canvas></section>
 </main>
+<section class="delivery" aria-label="Диагностика сеанса">
+<article class="panel"><small>Выполнено тактов</small><b id="sessionTicks">—</b></article>
+<article class="panel"><small>Макс. время кадра, мс</small><b id="frameMax">—</b></article>
+<article class="panel"><small>Опоздавшие кадры</small><b id="sessionOverruns">—</b></article>
+<article class="panel"><small>MQTT · доставка неизвестна</small><b id="sessionUnknown">—</b></article>
+</section>
 <div id="warn" role="alert"></div><details id="observer" class="panel pad" style="margin:12px 0;overflow-wrap:anywhere" hidden><summary style="cursor:pointer"><strong id="feedback"></strong> · Топики MQTT</summary><p id="subscription"></p><div class="controls panel" id="metrics"><div>Соединения MQTT <b id="sockets"></b></div><div>Такты вне периода <b id="lateFrames"></b></div><div>Последний старт, макс. <b id="startMax"></b></div><div>Завершение, макс. <b id="endMax"></b></div></div><div style="font:12px/1.9 monospace;white-space:pre-wrap" id="received"></div></details>
 
 <footer><span id="broker"></span><span id="cacheState"></span><a href="https://demo.blue-traktor.com/usepi/patterns" target="_blank" rel="noopener">Шаблоны УСЕПИ ↗</a></footer><dialog id="settings" aria-label="Настройки генератора"><div class="head"><h2>Настройки генератора</h2><button class="close" aria-label="Закрыть" onclick="this.closest('dialog').close()">×</button></div><div class="controls panel">

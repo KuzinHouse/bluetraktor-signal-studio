@@ -128,3 +128,8 @@ body:has(dialog[open]){overflow:hidden}
 
 #actions{overflow-x:hidden;overflow-y:auto;overflow-wrap:anywhere;scroll-padding:5px}
 #actions button{white-space:normal;line-height:1.25}
+
+.delivery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin-top:var(--gap)}
+.delivery article{display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:var(--pad)}
+.delivery b{font-size:1.45rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media(max-width:700px){.delivery{grid-template-columns:repeat(2,minmax(0,1fr))}}

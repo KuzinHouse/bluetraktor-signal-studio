@@ -222,6 +222,11 @@ async function poll(){
  $('state').textContent='● '+(!on?'Остановлен':r.state=='running'&&r.ready<r.channels?'Восстановление MQTT '+r.ready+' / '+r.channels:r.state=='connecting'?'Подключение '+r.ready+' / '+r.channels:r.config.Live?'Публикация MQTT':'Локальный расчёт')
  $('state').classList.toggle('ok',on&&r.state=='running'&&r.ready===r.channels)
  $('sentTitle').textContent=r?.config.Live?'Отправлено · QoS '+(r.config.MQTT?.QoS||0):'Рассчитано'
+ for(const [id,n] of Object.entries({sessionTicks:r?.ticks,frameMax:r?.ticks && r.completionUs!=null?r.completionUs/1000:null,sessionOverruns:r?.overruns,sessionUnknown:r?.config?.Live?r.unsent:null})){
+   const el=$(id)
+   el.textContent=n==null?'—':fmt(n)
+   el.className=n==null?'':id==='sessionTicks'||id==='frameMax'?'blue':n?'amber':'good'
+ }
  for(let k of ['sent','missed','spread'])$(k).textContent=r?fmt(r[k]):k==='spread'?'—':'0'
  $('warn').textContent=error||r?.error||(r?.unsent?'Переподключений MQTT '+r.reconnects+'. Сообщений с неизвестной доставкой '+r.unsent+'. Пропущено тактов '+r.missed+'. Повторной отправки нет.':'')||(r?.overruns?'Кадров с опозданием — '+fmt(r.overruns)+'. Максимальное время до завершения кадра — '+fmt(r.completionUs/1000)+' мс.':'')||(on&&r.missed?'Есть пропуски. Увеличьте период или уменьшите число каналов. Максимальное опоздание '+fmt(r.late)+' мс.':'')||(direct()?'Прямой эфир двух температур на демостенде. Перед запуском проверяем отсутствие других публикаций 8 секунд.':$('target').selectedIndex?($('target').selectedIndex===2?'До 32 параллельных соединений MQTT. В каждом пакеты идут последовательно.':'Отдельное соединение на каждый уникальный канал. Только синтетические данные.'):'')
  if(!on&&auto.checked&&steps.some(v=>v.Seconds*1000<+$('period').value))$('warn').textContent='Этап короче периода отправки. Увеличьте длительность этапа.'

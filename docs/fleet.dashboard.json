@@ -1,0 +1,1307 @@
+{
+  "format": "bluetraktor-dashboard",
+  "version": 1,
+  "title": "Signal Studio · P-101A · Fleet 04285",
+  "widgets": [
+    {
+      "id": "4b50c43fbecc4615ba88bd9f",
+      "type": "progress",
+      "title": {
+        "value": "P-101A · Давление всасывания",
+        "brokerPath": null
+      },
+      "data": {
+        "schemaVersion": 1,
+        "value": {
+          "value": "suctionPressure",
+          "brokerPath": [
+            "mqtt.example.org:1883",
+            "FLEET-30",
+            "04285",
+            "REFINERY-ORG",
+            "REFINERY-01",
+            "PRIMARY-PROCESSING",
+            "AVT-10",
+            "FEED",
+            "P-101A",
+            "measurement",
+            "suctionPressure",
+            "suctionPressure",
+            "value"
+          ]
+        },
+        "min": {
+          "value": "0",
+          "brokerPath": null
+        },
+        "max": {
+          "value": "250",
+          "brokerPath": null
+        },
+        "unit": {
+          "value": "suctionPressure_unit",
+          "brokerPath": [
+            "mqtt.example.org:1883",
+            "FLEET-30",
+            "04285",
+            "REFINERY-ORG",
+            "REFINERY-01",
+            "PRIMARY-PROCESSING",
+            "AVT-10",
+            "FEED",
+            "P-101A",
+            "measurement",
+            "suctionPressure",
+            "suctionPressure_unit",
+            "value"
+          ]
+        },
+        "rangeEnabled": true,
+        "limits": {
+          "enabled": false,
+          "min": {
+            "value": null,
+            "brokerPath": null
+          },
+          "max": {
+            "value": null,
+            "brokerPath": null
+          }
+        },
+        "colorRules": [],
+        "rangeDisplay": {
+          "legend": true,
+          "fill": "full"
+        },
+        "precision": 1,
+        "history": 120,
+        "color": "#4bafff",
+        "activeText": "Включено",
+        "inactiveText": "Выключено",
+        "legend": true,
+        "series": [
+          {
+            "id": "signal-1",
+            "name": {
+              "value": "Сигнал 1",
+              "brokerPath": null
+            },
+            "value": {
+              "value": null,
+              "brokerPath": null
+            },
+            "x": {
+              "value": null,
+              "brokerPath": null
+            },
+            "y": {
+              "value": null,
+              "brokerPath": null
+            },
+            "color": "#4bafff"
+          }
+        ]
+      },
+      "appearance": {
+        "transparent": false,
+        "border": "always",
+        "controls": "always",
+        "showTitle": true,
+        "showTimestamp": true
+      },
+      "position": {
+        "x": 18640,
+        "y": 10100.0,
+        "w": 394,
+        "h": 274,
+        "zIndex": 0
+      }
+    },
+    {
+      "id": "2704b469b9252f41ea701c37",
+      "type": "gauge",
+      "title": {
+        "value": "P-101A · Давление нагнетания",
+        "brokerPath": null
+      },
+      "data": {
+        "value": {
+          "value": "dischargePressure",
+          "brokerPath": [
+            "mqtt.example.org:1883",
+            "FLEET-30",
+            "04285",
+            "REFINERY-ORG",
+            "REFINERY-01",
+            "PRIMARY-PROCESSING",
+            "AVT-10",
+            "FEED",
+            "P-101A",
+            "measurement",
+            "dischargePressure",
+            "dischargePressure",
+            "value"
+          ]
+        },
+        "minValue": {
+          "value": "0",
+          "brokerPath": null
+        },
+        "maxValue": {
+          "value": "1200",
+          "brokerPath": null
+        },
+        "valueAddition": {
+          "value": "dischargePressure_unit",
+          "brokerPath": [
+            "mqtt.example.org:1883",
+            "FLEET-30",
+            "04285",
+            "REFINERY-ORG",
+            "REFINERY-01",
+            "PRIMARY-PROCESSING",
+            "AVT-10",
+            "FEED",
+            "P-101A",
+            "measurement",
+            "dischargePressure",
+            "dischargePressure_unit",
+            "value"
+          ]
+        },
+        "colorRules": [],
+        "rangeDisplay": {
+          "legend": true,
+          "fill": "full"
+        },
+        "limits": {
+          "enabled": false,
+          "min": {
+            "value": null,
+            "brokerPath": null
+          },
+          "max": {
+            "value": null,
+            "brokerPath": null
+          }
+        }
+      },
+      "appearance": {
+        "transparent": false,
+        "border": "always",
+        "controls": "always",
+        "showTitle": true,
+        "showTimestamp": true
+      },
+      "position": {
+        "x": 19050,
+        "y": 10100.0,
+        "w": 394,
+        "h": 274,
+        "zIndex": 0
+      }
+    },
+    {
+      "id": "090a5745edff48a2a20a7492",
+      "type": "number",
+      "title": {
+        "value": "P-101A · Подача насоса",
+        "brokerPath": null
+      },
+      "data": {
+        "schemaVersion": 1,
+        "value": {
+          "value": "flow",
+          "brokerPath": [
+            "mqtt.example.org:1883",
+            "FLEET-30",
+            "04285",
+            "REFINERY-ORG",
+            "REFINERY-01",
+            "PRIMARY-PROCESSING",
+            "AVT-10",
+            "FEED",
+            "P-101A",
+            "measurement",
+            "flow",
+            "flow",
+            "value"
+          ]
+        },
+        "min": {
+          "value": "0",
+          "brokerPath": null
+        },
+        "max": {
+          "value": "300",
+          "brokerPath": null
+        },
+        "unit": {
+          "value": "flow_unit",
+          "brokerPath": [
+            "mqtt.example.org:1883",
+            "FLEET-30",
+            "04285",
+            "REFINERY-ORG",
+            "REFINERY-01",
+            "PRIMARY-PROCESSING",
+            "AVT-10",
+            "FEED",
+            "P-101A",
+            "measurement",
+            "flow",
+            "flow_unit",
+            "value"
+          ]
+        },
+        "rangeEnabled": true,
+        "limits": {
+          "enabled": false,
+          "min": {
+            "value": null,
+            "brokerPath": null
+          },
+          "max": {
+            "value": null,
+            "brokerPath": null
+          }
+        },
+        "colorRules": [],
+        "rangeDisplay": {
+          "legend": true,
+          "fill": "full"
+        },
+        "precision": 1,
+        "history": 120,
+        "color": "#4bafff",
+        "activeText": "Включено",
+        "inactiveText": "Выключено",
+        "legend": true,
+        "series": [
+          {
+            "id": "signal-1",
+            "name": {
+              "value": "Сигнал 1",
+              "brokerPath": null
+            },
+            "value": {
+              "value": null,
+              "brokerPath": null
+            },
+            "x": {
+              "value": null,
+              "brokerPath": null
+            },
+            "y": {
+              "value": null,
+              "brokerPath": null
+            },
+            "color": "#4bafff"
+          }
+        ]
+      },
+      "appearance": {
+        "transparent": false,
+        "border": "always",
+        "controls": "always",
+        "showTitle": true,
+        "showTimestamp": true
+      },
+      "position": {
+        "x": 19460,
+        "y": 10100.0,
+        "w": 394,
+        "h": 274,
+        "zIndex": 0
+      }
+    },
+    {
+      "id": "b8677513c2e4fba563a4d943",
+      "type": "thermometer",
+      "title": {
+        "value": "P-101A · Термометр подшипника",
+        "brokerPath": null
+      },
+      "data": {
+        "schemaVersion": 1,
+        "value": {
+          "value": "bearingTemperature",
+          "brokerPath": [
+            "mqtt.example.org:1883",
+            "FLEET-30",
+            "04285",
+            "REFINERY-ORG",
+            "REFINERY-01",
+            "PRIMARY-PROCESSING",
+            "AVT-10",
+            "FEED",
+            "P-101A",
+            "diagnostic",
+            "bearingTemperature",
+            "bearingTemperature",
+            "value"
+          ]
+        },
+        "min": {
+          "value": "0",
+          "brokerPath": null
+        },
+        "max": {
+          "value": "100",
+          "brokerPath": null
+        },
+        "unit": {
+          "value": "bearingTemperature_unit",
+          "brokerPath": [
+            "mqtt.example.org:1883",
+            "FLEET-30",
+            "04285",
+            "REFINERY-ORG",
+            "REFINERY-01",
+            "PRIMARY-PROCESSING",
+            "AVT-10",
+            "FEED",
+            "P-101A",
+            "diagnostic",
+            "bearingTemperature",
+            "bearingTemperature_unit",
+            "value"
+          ]
+        },
+        "rangeEnabled": true,
+        "limits": {
+          "enabled": false,
+          "min": {
+            "value": null,
+            "brokerPath": null
+          },
+          "max": {
+            "value": null,
+            "brokerPath": null
+          }
+        },
+        "colorRules": [],
+        "rangeDisplay": {
+          "legend": true,
+          "fill": "full"
+        },
+        "precision": 1,
+        "history": 120,
+        "color": "#4bafff",
+        "activeText": "Включено",
+        "inactiveText": "Выключено",
+        "legend": true,
+        "series": [
+          {
+            "id": "signal-1",
+            "name": {
+              "value": "Сигнал 1",
+              "brokerPath": null
+            },
+            "value": {
+              "value": null,
+              "brokerPath": null
+            },
+            "x": {
+              "value": null,
+              "brokerPath": null
+            },
+            "y": {
+              "value": null,
+              "brokerPath": null
+            },
+            "color": "#4bafff"
+          }
+        ]
+      },
+      "appearance": {
+        "transparent": false,
+        "border": "always",
+        "controls": "always",
+        "showTitle": true,
+        "showTimestamp": true
+      },
+      "position": {
+        "x": 18640,
+        "y": 10390.0,
+        "w": 394,
+        "h": 274,
+        "zIndex": 0
+      }
+    },
+    {
+      "id": "255b867afb7b4c0dbeed2836",
+      "type": "progress",
+      "title": {
+        "value": "P-101A · Виброскорость",
+        "brokerPath": null
+      },
+      "data": {
+        "schemaVersion": 1,
+        "value": {
+          "value": "vibration",
+          "brokerPath": [
+            "mqtt.example.org:1883",
+            "FLEET-30",
+            "04285",
+            "REFINERY-ORG",
+            "REFINERY-01",
+            "PRIMARY-PROCESSING",
+            "AVT-10",
+            "FEED",
+            "P-101A",
+            "diagnostic",
+            "vibration",
+            "vibration",
+            "value"
+          ]
+        },
+        "min": {
+          "value": "0",
+          "brokerPath": null
+        },
+        "max": {
+          "value": "10",
+          "brokerPath": null
+        },
+        "unit": {
+          "value": "vibration_unit",
+          "brokerPath": [
+            "mqtt.example.org:1883",
+            "FLEET-30",
+            "04285",
+            "REFINERY-ORG",
+            "REFINERY-01",
+            "PRIMARY-PROCESSING",
+            "AVT-10",
+            "FEED",
+            "P-101A",
+            "diagnostic",
+            "vibration",
+            "vibration_unit",
+            "value"
+          ]
+        },
+        "rangeEnabled": true,
+        "limits": {
+          "enabled": false,
+          "min": {
+            "value": null,
+            "brokerPath": null
+          },
+          "max": {
+            "value": null,
+            "brokerPath": null
+          }
+        },
+        "colorRules": [],
+        "rangeDisplay": {
+          "legend": true,
+          "fill": "full"
+        },
+        "precision": 3,
+        "history": 120,
+        "color": "#4bafff",
+        "activeText": "Включено",
+        "inactiveText": "Выключено",
+        "legend": true,
+        "series": [
+          {
+            "id": "signal-1",
+            "name": {
+              "value": "Сигнал 1",
+              "brokerPath": null
+            },
+            "value": {
+              "value": null,
+              "brokerPath": null
+            },
+            "x": {
+              "value": null,
+              "brokerPath": null
+            },
+            "y": {
+              "value": null,
+              "brokerPath": null
+            },
+            "color": "#4bafff"
+          }
+        ]
+      },
+      "appearance": {
+        "transparent": false,
+        "border": "always",
+        "controls": "always",
+        "showTitle": true,
+        "showTimestamp": true
+      },
+      "position": {
+        "x": 19050,
+        "y": 10390.0,
+        "w": 394,
+        "h": 274,
+        "zIndex": 0
+      }
+    },
+    {
+      "id": "3dfeb8a450284dccbeb62870",
+      "type": "number",
+      "title": {
+        "value": "P-101A · Наработка",
+        "brokerPath": null
+      },
+      "data": {
+        "schemaVersion": 1,
+        "value": {
+          "value": "runHours",
+          "brokerPath": [
+            "mqtt.example.org:1883",
+            "FLEET-30",
+            "04285",
+            "REFINERY-ORG",
+            "REFINERY-01",
+            "PRIMARY-PROCESSING",
+            "AVT-10",
+            "FEED",
+            "P-101A",
+            "diagnostic",
+            "runHours",
+            "runHours",
+            "value"
+          ]
+        },
+        "min": {
+          "value": "0",
+          "brokerPath": null
+        },
+        "max": {
+          "value": "10000",
+          "brokerPath": null
+        },
+        "unit": {
+          "value": "runHours_unit",
+          "brokerPath": [
+            "mqtt.example.org:1883",
+            "FLEET-30",
+            "04285",
+            "REFINERY-ORG",
+            "REFINERY-01",
+            "PRIMARY-PROCESSING",
+            "AVT-10",
+            "FEED",
+            "P-101A",
+            "diagnostic",
+            "runHours",
+            "runHours_unit",
+            "value"
+          ]
+        },
+        "rangeEnabled": true,
+        "limits": {
+          "enabled": false,
+          "min": {
+            "value": null,
+            "brokerPath": null
+          },
+          "max": {
+            "value": null,
+            "brokerPath": null
+          }
+        },
+        "colorRules": [],
+        "rangeDisplay": {
+          "legend": true,
+          "fill": "full"
+        },
+        "precision": 2,
+        "history": 120,
+        "color": "#4bafff",
+        "activeText": "Включено",
+        "inactiveText": "Выключено",
+        "legend": true,
+        "series": [
+          {
+            "id": "signal-1",
+            "name": {
+              "value": "Сигнал 1",
+              "brokerPath": null
+            },
+            "value": {
+              "value": null,
+              "brokerPath": null
+            },
+            "x": {
+              "value": null,
+              "brokerPath": null
+            },
+            "y": {
+              "value": null,
+              "brokerPath": null
+            },
+            "color": "#4bafff"
+          }
+        ]
+      },
+      "appearance": {
+        "transparent": false,
+        "border": "always",
+        "controls": "always",
+        "showTitle": true,
+        "showTimestamp": true
+      },
+      "position": {
+        "x": 19460,
+        "y": 10390.0,
+        "w": 394,
+        "h": 274,
+        "zIndex": 0
+      }
+    },
+    {
+      "id": "7b9c334571c4f0e236ffddb4",
+      "type": "line",
+      "title": {
+        "value": "P-101A · Давление всасывания и нагнетания",
+        "brokerPath": null
+      },
+      "data": {
+        "schemaVersion": 1,
+        "value": {
+          "value": null,
+          "brokerPath": null
+        },
+        "min": {
+          "value": "0",
+          "brokerPath": null
+        },
+        "max": {
+          "value": "100",
+          "brokerPath": null
+        },
+        "unit": {
+          "value": "кПа",
+          "brokerPath": null
+        },
+        "rangeEnabled": false,
+        "limits": {
+          "enabled": false,
+          "min": {
+            "value": null,
+            "brokerPath": null
+          },
+          "max": {
+            "value": null,
+            "brokerPath": null
+          }
+        },
+        "colorRules": [],
+        "rangeDisplay": {
+          "legend": true,
+          "fill": "full"
+        },
+        "precision": 1,
+        "history": 120,
+        "color": "#4bafff",
+        "activeText": "Включено",
+        "inactiveText": "Выключено",
+        "legend": true,
+        "series": [
+          {
+            "id": "signal-1",
+            "name": {
+              "value": "Всасывание",
+              "brokerPath": null
+            },
+            "value": {
+              "value": "suctionPressure",
+              "brokerPath": [
+                "mqtt.example.org:1883",
+                "FLEET-30",
+                "04285",
+                "REFINERY-ORG",
+                "REFINERY-01",
+                "PRIMARY-PROCESSING",
+                "AVT-10",
+                "FEED",
+                "P-101A",
+                "measurement",
+                "suctionPressure",
+                "suctionPressure",
+                "value"
+              ]
+            },
+            "x": {
+              "value": null,
+              "brokerPath": null
+            },
+            "y": {
+              "value": null,
+              "brokerPath": null
+            },
+            "color": "#4bafff"
+          },
+          {
+            "id": "9969ee16-b913-44ef-a17f-4b22965e2d90",
+            "name": {
+              "value": "Нагнетание",
+              "brokerPath": null
+            },
+            "value": {
+              "value": "dischargePressure",
+              "brokerPath": [
+                "mqtt.example.org:1883",
+                "FLEET-30",
+                "04285",
+                "REFINERY-ORG",
+                "REFINERY-01",
+                "PRIMARY-PROCESSING",
+                "AVT-10",
+                "FEED",
+                "P-101A",
+                "measurement",
+                "dischargePressure",
+                "dischargePressure",
+                "value"
+              ]
+            },
+            "x": {
+              "value": null,
+              "brokerPath": null
+            },
+            "y": {
+              "value": null,
+              "brokerPath": null
+            },
+            "color": "#f39932"
+          }
+        ]
+      },
+      "appearance": {
+        "transparent": false,
+        "border": "always",
+        "controls": "always",
+        "showTitle": true,
+        "showTimestamp": true
+      },
+      "position": {
+        "x": 18640,
+        "y": 10680.0,
+        "w": 394,
+        "h": 274,
+        "zIndex": 0
+      }
+    },
+    {
+      "id": "7f57012c20d6f64c9c8e7cb0",
+      "type": "line",
+      "title": {
+        "value": "P-101A · Температура подшипника",
+        "brokerPath": null
+      },
+      "data": {
+        "schemaVersion": 1,
+        "value": {
+          "value": null,
+          "brokerPath": null
+        },
+        "min": {
+          "value": "0",
+          "brokerPath": null
+        },
+        "max": {
+          "value": "100",
+          "brokerPath": null
+        },
+        "unit": {
+          "value": "°C",
+          "brokerPath": null
+        },
+        "rangeEnabled": false,
+        "limits": {
+          "enabled": false,
+          "min": {
+            "value": null,
+            "brokerPath": null
+          },
+          "max": {
+            "value": null,
+            "brokerPath": null
+          }
+        },
+        "colorRules": [],
+        "rangeDisplay": {
+          "legend": true,
+          "fill": "full"
+        },
+        "precision": 1,
+        "history": 120,
+        "color": "#4bafff",
+        "activeText": "Включено",
+        "inactiveText": "Выключено",
+        "legend": true,
+        "series": [
+          {
+            "id": "signal-1",
+            "name": {
+              "value": "Температура подшипника",
+              "brokerPath": null
+            },
+            "value": {
+              "value": "bearingTemperature",
+              "brokerPath": [
+                "mqtt.example.org:1883",
+                "FLEET-30",
+                "04285",
+                "REFINERY-ORG",
+                "REFINERY-01",
+                "PRIMARY-PROCESSING",
+                "AVT-10",
+                "FEED",
+                "P-101A",
+                "diagnostic",
+                "bearingTemperature",
+                "bearingTemperature",
+                "value"
+              ]
+            },
+            "x": {
+              "value": null,
+              "brokerPath": null
+            },
+            "y": {
+              "value": null,
+              "brokerPath": null
+            },
+            "color": "#ff8967"
+          }
+        ]
+      },
+      "appearance": {
+        "transparent": false,
+        "border": "always",
+        "controls": "always",
+        "showTitle": true,
+        "showTimestamp": true
+      },
+      "position": {
+        "x": 19050,
+        "y": 10680.0,
+        "w": 394,
+        "h": 274,
+        "zIndex": 0
+      }
+    },
+    {
+      "id": "b501137f680bdbea52bbd014",
+      "type": "line",
+      "title": {
+        "value": "P-101A · Вибрация",
+        "brokerPath": null
+      },
+      "data": {
+        "schemaVersion": 1,
+        "value": {
+          "value": null,
+          "brokerPath": null
+        },
+        "min": {
+          "value": "0",
+          "brokerPath": null
+        },
+        "max": {
+          "value": "100",
+          "brokerPath": null
+        },
+        "unit": {
+          "value": "мм/с",
+          "brokerPath": null
+        },
+        "rangeEnabled": false,
+        "limits": {
+          "enabled": false,
+          "min": {
+            "value": null,
+            "brokerPath": null
+          },
+          "max": {
+            "value": null,
+            "brokerPath": null
+          }
+        },
+        "colorRules": [],
+        "rangeDisplay": {
+          "legend": true,
+          "fill": "full"
+        },
+        "precision": 1,
+        "history": 120,
+        "color": "#4bafff",
+        "activeText": "Включено",
+        "inactiveText": "Выключено",
+        "legend": true,
+        "series": [
+          {
+            "id": "signal-1",
+            "name": {
+              "value": "Вибрация",
+              "brokerPath": null
+            },
+            "value": {
+              "value": "vibration",
+              "brokerPath": [
+                "mqtt.example.org:1883",
+                "FLEET-30",
+                "04285",
+                "REFINERY-ORG",
+                "REFINERY-01",
+                "PRIMARY-PROCESSING",
+                "AVT-10",
+                "FEED",
+                "P-101A",
+                "diagnostic",
+                "vibration",
+                "vibration",
+                "value"
+              ]
+            },
+            "x": {
+              "value": null,
+              "brokerPath": null
+            },
+            "y": {
+              "value": null,
+              "brokerPath": null
+            },
+            "color": "#bd99ff"
+          }
+        ]
+      },
+      "appearance": {
+        "transparent": false,
+        "border": "always",
+        "controls": "always",
+        "showTitle": true,
+        "showTimestamp": true
+      },
+      "position": {
+        "x": 19460,
+        "y": 10680.0,
+        "w": 394,
+        "h": 274,
+        "zIndex": 0
+      }
+    },
+    {
+      "id": "c1490aa676b9e957843e5912",
+      "type": "area",
+      "title": {
+        "value": "P-101A · Тренд массового расхода",
+        "brokerPath": null
+      },
+      "data": {
+        "items": [
+          {
+            "id": "b5735647-7ecb-48ac-adcf-46e606144256",
+            "color": {
+              "value": null,
+              "brokerPath": null
+            },
+            "name": {
+              "value": "Расход",
+              "brokerPath": null
+            },
+            "value": {
+              "value": "flow",
+              "brokerPath": [
+                "mqtt.example.org:1883",
+                "FLEET-30",
+                "04285",
+                "REFINERY-ORG",
+                "REFINERY-01",
+                "PRIMARY-PROCESSING",
+                "AVT-10",
+                "FEED",
+                "P-101A",
+                "measurement",
+                "flow",
+                "flow",
+                "value"
+              ]
+            }
+          }
+        ],
+        "limit": {
+          "value": "120",
+          "brokerPath": null
+        },
+        "useYAxis": true,
+        "rangeEnabled": false,
+        "limits": {
+          "enabled": false,
+          "min": {
+            "value": null,
+            "brokerPath": null
+          },
+          "max": {
+            "value": null,
+            "brokerPath": null
+          }
+        },
+        "minValue": {
+          "value": "0",
+          "brokerPath": null
+        },
+        "maxValue": {
+          "value": "100",
+          "brokerPath": null
+        },
+        "valueAddition": {
+          "value": "flow_unit",
+          "brokerPath": [
+            "mqtt.example.org:1883",
+            "FLEET-30",
+            "04285",
+            "REFINERY-ORG",
+            "REFINERY-01",
+            "PRIMARY-PROCESSING",
+            "AVT-10",
+            "FEED",
+            "P-101A",
+            "measurement",
+            "flow",
+            "flow_unit",
+            "value"
+          ]
+        }
+      },
+      "appearance": {
+        "transparent": false,
+        "border": "always",
+        "controls": "always",
+        "showTitle": true,
+        "showTimestamp": true
+      },
+      "position": {
+        "x": 18640,
+        "y": 10970.0,
+        "w": 394,
+        "h": 274,
+        "zIndex": 0
+      }
+    },
+    {
+      "id": "fc2a2a78c24f803923597f9e",
+      "type": "line",
+      "title": {
+        "value": "P-101A · Массовый расход",
+        "brokerPath": null
+      },
+      "data": {
+        "schemaVersion": 1,
+        "value": {
+          "value": null,
+          "brokerPath": null
+        },
+        "min": {
+          "value": "0",
+          "brokerPath": null
+        },
+        "max": {
+          "value": "100",
+          "brokerPath": null
+        },
+        "unit": {
+          "value": "т/ч",
+          "brokerPath": null
+        },
+        "rangeEnabled": false,
+        "limits": {
+          "enabled": false,
+          "min": {
+            "value": null,
+            "brokerPath": null
+          },
+          "max": {
+            "value": null,
+            "brokerPath": null
+          }
+        },
+        "colorRules": [],
+        "rangeDisplay": {
+          "legend": true,
+          "fill": "full"
+        },
+        "precision": 1,
+        "history": 120,
+        "color": "#4bafff",
+        "activeText": "Включено",
+        "inactiveText": "Выключено",
+        "legend": true,
+        "series": [
+          {
+            "id": "signal-1",
+            "name": {
+              "value": "Массовый расход",
+              "brokerPath": null
+            },
+            "value": {
+              "value": "flow",
+              "brokerPath": [
+                "mqtt.example.org:1883",
+                "FLEET-30",
+                "04285",
+                "REFINERY-ORG",
+                "REFINERY-01",
+                "PRIMARY-PROCESSING",
+                "AVT-10",
+                "FEED",
+                "P-101A",
+                "measurement",
+                "flow",
+                "flow",
+                "value"
+              ]
+            },
+            "x": {
+              "value": null,
+              "brokerPath": null
+            },
+            "y": {
+              "value": null,
+              "brokerPath": null
+            },
+            "color": "#29c6a7"
+          }
+        ]
+      },
+      "appearance": {
+        "transparent": false,
+        "border": "always",
+        "controls": "always",
+        "showTitle": true,
+        "showTimestamp": true
+      },
+      "position": {
+        "x": 19050,
+        "y": 10970.0,
+        "w": 394,
+        "h": 274,
+        "zIndex": 0
+      }
+    },
+    {
+      "id": "9b141c2b63814acb92ab8d95",
+      "type": "progress",
+      "title": {
+        "value": "P-101A · Загрузка шкалы расхода",
+        "brokerPath": null
+      },
+      "data": {
+        "schemaVersion": 1,
+        "value": {
+          "value": "flow",
+          "brokerPath": [
+            "mqtt.example.org:1883",
+            "FLEET-30",
+            "04285",
+            "REFINERY-ORG",
+            "REFINERY-01",
+            "PRIMARY-PROCESSING",
+            "AVT-10",
+            "FEED",
+            "P-101A",
+            "measurement",
+            "flow",
+            "flow",
+            "value"
+          ]
+        },
+        "min": {
+          "value": "0",
+          "brokerPath": null
+        },
+        "max": {
+          "value": "250",
+          "brokerPath": null
+        },
+        "unit": {
+          "value": "flow_unit",
+          "brokerPath": [
+            "mqtt.example.org:1883",
+            "FLEET-30",
+            "04285",
+            "REFINERY-ORG",
+            "REFINERY-01",
+            "PRIMARY-PROCESSING",
+            "AVT-10",
+            "FEED",
+            "P-101A",
+            "measurement",
+            "flow",
+            "flow_unit",
+            "value"
+          ]
+        },
+        "rangeEnabled": true,
+        "limits": {
+          "enabled": false,
+          "min": {
+            "value": null,
+            "brokerPath": null
+          },
+          "max": {
+            "value": null,
+            "brokerPath": null
+          }
+        },
+        "colorRules": [],
+        "rangeDisplay": {
+          "legend": true,
+          "fill": "full"
+        },
+        "precision": 1,
+        "history": 120,
+        "color": "#4bafff",
+        "activeText": "Включено",
+        "inactiveText": "Выключено",
+        "legend": true,
+        "series": [
+          {
+            "id": "signal-1",
+            "name": {
+              "value": "Сигнал 1",
+              "brokerPath": null
+            },
+            "value": {
+              "value": null,
+              "brokerPath": null
+            },
+            "x": {
+              "value": null,
+              "brokerPath": null
+            },
+            "y": {
+              "value": null,
+              "brokerPath": null
+            },
+            "color": "#4bafff"
+          }
+        ]
+      },
+      "appearance": {
+        "transparent": false,
+        "border": "always",
+        "controls": "always",
+        "showTitle": true,
+        "showTimestamp": true
+      },
+      "position": {
+        "x": 19460,
+        "y": 10970.0,
+        "w": 394,
+        "h": 274,
+        "zIndex": 0
+      }
+    }
+  ]
+}

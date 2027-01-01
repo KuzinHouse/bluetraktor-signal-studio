@@ -18,6 +18,7 @@ import (
 //go:embed index.html
 var page []byte
 var address = "127.0.0.1:8712"
+var cloudDemo bool
 var guard sync.Mutex
 var active *Run
 var prefix = regexp.MustCompile("^USEPI/SIM/[a-zA-Z0-9_-]{1,48}$")
@@ -52,8 +53,14 @@ func selectSignals(c Config) ([]Signal, error) {
 	return out, nil
 }
 func handler(w http.ResponseWriter, r *http.Request) {
-	if r.Host != address || r.Header.Get("Origin") != "" && r.Header.Get("Origin") != "http://"+address {
+	origin := r.Header.Get("Origin")
+	badOrigin := origin != "" && origin != "http://"+r.Host && (!cloudDemo || origin != "https://"+r.Host)
+	if (!cloudDemo && r.Host != address) || badOrigin {
 		http.Error(w, "origin", 403)
+		return
+	}
+	if cloudDemo && (r.URL.Path == "/check-broker" || r.URL.Path == "/opcua" && r.Method != http.MethodGet) {
+		http.Error(w, "Сетевые настройки доступны в локальной установке", http.StatusForbidden)
 		return
 	}
 	w.Header().Set("Cache-Control", "no-store")
@@ -128,6 +135,10 @@ func handler(w http.ResponseWriter, r *http.Request) {
 				return
 			}
 			cfg := req.Config
+			if cloudDemo && (cfg.Live || cfg.MQTT != nil) {
+				http.Error(w, "На демопанели доступен локальный расчёт", http.StatusForbidden)
+				return
+			}
 			if cfg.MQTT != nil {
 				settings, err := cfg.MQTT.settings(req.Secrets)
 				if err != nil {
@@ -145,6 +156,10 @@ func handler(w http.ResponseWriter, r *http.Request) {
 			list, err := selectSignals(cfg)
 			if err != nil {
 				http.Error(w, err.Error(), 400)
+				return
+			}
+			if cloudDemo && (len(list) > 64 || cfg.Period < 100 || cfg.Prefix == "USEPI") {
+				http.Error(w, "Демопанель поддерживает до 64 каналов с периодом от 100 мс в ветке SIM", http.StatusBadRequest)
 				return
 			}
 			active = newRun(cfg)
@@ -204,6 +219,19 @@ func main() {
 	}
 	if len(os.Args) == 2 && os.Args[1] == "--lab-panel" {
 		address = "127.0.0.1:8713"
+	}
+	if len(os.Args) == 2 && os.Args[1] == "--cloud-demo" {
+		cloudDemo = true
+		port := os.Getenv("PORT")
+		if port == "" {
+			port = "8080"
+		}
+		n, err := strconv.Atoi(port)
+		if err != nil || n < 1024 || n > 65535 {
+			fmt.Fprintln(os.Stderr, "PORT must be between 1024 and 65535")
+			os.Exit(1)
+		}
+		address = "0.0.0.0:" + strconv.Itoa(n)
 	}
 	fmt.Printf("BlueTraktor Signal Studio   http://%s   Ctrl+C to exit\n", address)
 	if len(os.Args) == 1 {

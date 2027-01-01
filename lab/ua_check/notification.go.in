@@ -1,0 +1,37 @@
+// Typed array decoding for gopcua v0.8.0. DataValue, Variant and diagnostics
+// still use the independent SDK's standard decoders.
+package ua
+
+import "fmt"
+
+func (d *DataChangeNotification) Decode(raw []byte) (int,error){
+ b:=NewBuffer(raw)
+ count:=int(b.ReadInt32())
+ if b.Error()!=nil{return b.Pos(),b.Error()}
+ if count < -1 || count > (len(raw)-4)/5 || count>100000{return b.Pos(),fmt.Errorf("invalid monitored item count %d",count)}
+ *d=DataChangeNotification{}
+ if count>=0{
+ items:=make([]MonitoredItemNotification,count)
+ values:=make([]DataValue,count)
+ d.MonitoredItems=make([]*MonitoredItemNotification,count)
+ for i:=range items{
+ items[i].ClientHandle=b.ReadUint32()
+ b.ReadStruct(&values[i])
+ if b.Error()!=nil{return b.Pos(),b.Error()}
+ items[i].Value=&values[i]
+ d.MonitoredItems[i]=&items[i]
+ }
+ }
+ n:=int(b.ReadInt32())
+ if b.Error()!=nil{return b.Pos(),b.Error()}
+ if n < -1 || n>len(raw)-b.Pos() || n>100000{return b.Pos(),fmt.Errorf("invalid diagnostics count %d",n)}
+ if n>=0{
+ d.DiagnosticInfos=make([]*DiagnosticInfo,n)
+ for i:=range d.DiagnosticInfos{
+ x:=new(DiagnosticInfo);b.ReadStruct(x)
+ if b.Error()!=nil{return b.Pos(),b.Error()}
+ d.DiagnosticInfos[i]=x
+ }
+ }
+ return b.Pos(),b.Error()
+}

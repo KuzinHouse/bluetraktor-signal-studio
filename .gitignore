@@ -1,0 +1,19 @@
+.tools/
+*.exe
+observed.json
+.env
+__pycache__/
+
+.live/
+
+# Local builds, captures and credentials
+SignalStudio-*
+Supply-*.tar.gz
+*.zip
+*.tar.gz
+*.log
+*.pem
+*.key
+reports/
+project.id
+.env.*

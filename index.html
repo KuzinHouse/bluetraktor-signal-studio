@@ -1,0 +1,113 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Signal Studio · BlueTraktor</title>
+<meta name="theme-color" content="#10141b"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/192.png"><link rel="apple-touch-icon" href="/180.png"><meta name="color-scheme" content="dark"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Signal Studio"><link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/library.css"><link rel="stylesheet" href="/opc.css"><body><header class="panel"><svg width="30" height="30" viewBox="0 0 32 32" stroke="#317cff" stroke-width="1.5" stroke-linecap="round"><path transform="rotate(0 16 16)" d="M16 2v12"/><path transform="rotate(20 16 16)" d="M16 2v9"/><path transform="rotate(40 16 16)" d="M16 2v12"/><path transform="rotate(60 16 16)" d="M16 2v9"/><path transform="rotate(80 16 16)" d="M16 2v12"/><path transform="rotate(100 16 16)" d="M16 2v9"/><path transform="rotate(120 16 16)" d="M16 2v12"/><path transform="rotate(140 16 16)" d="M16 2v9"/><path transform="rotate(160 16 16)" d="M16 2v12"/><path transform="rotate(180 16 16)" d="M16 2v9"/><path transform="rotate(200 16 16)" d="M16 2v12"/><path transform="rotate(220 16 16)" d="M16 2v9"/><path transform="rotate(240 16 16)" d="M16 2v12"/><path transform="rotate(260 16 16)" d="M16 2v9"/><path transform="rotate(280 16 16)" d="M16 2v12"/><path transform="rotate(300 16 16)" d="M16 2v9"/><path transform="rotate(320 16 16)" d="M16 2v12"/><path transform="rotate(340 16 16)" d="M16 2v9"/></svg><strong>Signal Studio</strong><button id="openModels" data-open="catalog"><span id="title">Модели УСЕПИ</span> ﹀</button>
+<div class="right row"><button id="install" title="Установить приложение" aria-label="Установить приложение"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></button><button id="update" hidden>Обновить</button>
+<button id="uaOpen">OPC UA</button><button data-open="payload">JSON</button><button data-open="settings" id="tune">Настройки</button><span id="state">● Остановлен</span><button class="primary" id="toggle" disabled>▶ Запустить</button></div></header>
+<section id="pinBoard" aria-label="Мои виджеты" hidden>
+<div class="head"><h2>Мои виджеты <small id="pinCount"></small></h2><button id="pinAdd">＋ Добавить виджет</button></div>
+<div id="pinDeck"></div></section>
+<main>
+<article class="panel hero"><div class="head"><select id="signal" aria-label="Канал графика"></select><small>Предпросмотр · 20 с</small></div>
+<div class="summary"><div><small>Номинал</small><b class="blue" id="nominal">—</b></div><div><small>Сигнал</small><b id="value">—</b></div><div><small>Отклонение</small><b id="delta">—</b></div><div><small>Каналы</small><b class="blue" id="channels">0</b></div><div><small>План, сообщ./с</small><b id="rate">0</b></div><div><small>Пропуски</small><b id="missed">0</b></div></div>
+<canvas id="chart" aria-label="Сигнал и номинал"></canvas><div class="legend"><i></i>Номинал <i></i>Сигнал <span id="unit"></span></div></article>
+<section id="trends"></section><section id="meters"></section>
+<section class="panel cycle"><div class="head"><label class="switch"><input type="checkbox" id="auto" role="switch">Автосмена</label><button id="edit">Настроить цикл</button></div><strong id="now"></strong><p id="hint"></p><div id="track" hidden></div></section>
+<section class="panel session"><div class="head"><span id="sentTitle">Рассчитано</span><small id="dest">Локальный расчёт</small></div><b id="sent">0</b><div class="head"><small>Макс. разброс, мс</small><span id="spread">—</span></div><div class="scale"><em id="needle"></em></div><div class="head"><small>0</small><small id="limit"></small></div></section>
+<section class="panel bars"><div class="head"><span>Отклонение от номинала</span><small id="barUnit"></small></div><canvas id="bars" aria-label="Разница с номиналом по времени"></canvas></section>
+</main>
+<div id="warn" role="alert"></div><details id="observer" class="panel pad" style="margin:12px 0;overflow-wrap:anywhere" hidden><summary style="cursor:pointer"><strong id="feedback"></strong> · Топики MQTT</summary><p id="subscription"></p><div class="controls panel" id="metrics"><div>Соединения MQTT <b id="sockets"></b></div><div>Такты вне периода <b id="lateFrames"></b></div><div>Последний старт, макс. <b id="startMax"></b></div><div>Завершение, макс. <b id="endMax"></b></div></div><div style="font:12px/1.9 monospace;white-space:pre-wrap" id="received"></div></details>
+
+<footer><span id="broker"></span><span id="cacheState"></span><a href="https://demo.blue-traktor.com/usepi/patterns" target="_blank" rel="noopener">Шаблоны УСЕПИ ↗</a></footer><dialog id="settings" aria-label="Настройки генератора"><div class="head"><h2>Настройки генератора</h2><button class="close" aria-label="Закрыть" onclick="this.closest('dialog').close()">×</button></div><div class="controls panel">
+<label>Назначение<select id="target"><option>Локальный расчёт</option><option>MQTT · по каналу</option><option>MQTT · до 32 потоков</option><option>HTS · TE-101 и TE-102</option></select></label>
+<label>Сценарий<select id="mode"><option value="normal">Штатный режим</option><option value="load">Рост нагрузки</option><option value="drift">Дрейф датчиков</option></select></label>
+<label id="freq"><span style="display:inline;font-size:12px">Период, мс</span> · <b id="hz" style="display:inline;font-size:12px"></b><input type="number" id="period" value="100" min="10" max="86400000" step="1"></label>
+<label>Ветка USEPI/SIM/<input id="branch" maxlength="48" pattern="[A-Za-z0-9_\-]+" required></label>
+</div>
+<section class="mqttSection">
+<div class="head"><h2>Подключение MQTT</h2><small>3.1.1</small></div>
+<select id="connection" aria-label="Брокер MQTT"><option>Брокер движка</option><option>Свой брокер</option></select>
+<p id="endpoint"></p>
+<div id="customBroker" hidden>
+<div class="controls">
+<label>Транспорт<select id="transport"><option value="tcp">TCP</option><option value="ssl">TLS</option><option value="ws">WebSocket</option><option value="wss">WebSocket TLS</option></select></label>
+<label>Порт<input id="port" type="number" min="1" max="65535" required value="1883"></label>
+<label class="wide">Сервер<input id="host" placeholder="mqtt.example.com" required autocomplete="off"></label>
+<label class="wide" hidden>Путь WebSocket<input id="wsPath" value="/mqtt"></label>
+<label class="wide">Префикс топиков<input id="rootTopic" maxlength="512" required placeholder="factory/simulation"></label>
+<label>Префикс Client ID<input id="clientId" required maxlength="48" pattern="[A-Za-z0-9_\-]+"></label>
+<label>Качество доставки<select id="qos"><option value="0">0 · Без подтверждения</option><option value="1">1 · Хотя бы один раз</option><option value="2">2 · Ровно один раз</option></select></label>
+<label>Логин<input id="username" autocomplete="off"></label>
+<label>Пароль<input id="password" type="password" autocomplete="new-password"></label>
+<label>Keep Alive, с<input id="keep" type="number" min="0" max="65535" value="30" required></label>
+<label>Таймаут, с<input id="timeout" type="number" min="1" max="120" value="8" required></label>
+</div>
+<label class="retain"><input type="checkbox" id="retain"> Retain · хранить последнее значение у брокера</label>
+<details id="certs" hidden><summary>Сертификаты TLS и mTLS</summary>
+<p>По умолчанию используются системные центры сертификации. Для mTLS выберите оба клиентских файла.</p>
+<label>Корневой CA <input id="ca" type="file" accept=".crt,.pem"></label><label>Сертификат клиента <input id="cert" type="file" accept=".crt,.pem"></label><label>Закрытый ключ <input id="key" type="file" accept=".pem,.key"></label></details>
+<p id="transportHint"></p>
+<div class="row"><button type="button" id="probe">Проверить подключение</button><small id="probeResult" role="status"></small></div>
+</div>
+<small id="brokerHint"></small></section><p>Графики показывают локальный расчёт. Закрытие вкладки не останавливает передачу.</p>
+<div class="row"><button data-open="help">Установка PWA</button><button class="primary right" onclick="this.closest('dialog').close()">Готово</button></div></dialog><dialog id="catalog" aria-label="Модели УСЕПИ"><div class="head"><h2>Модели УСЕПИ</h2><button class="close" aria-label="Закрыть" onclick="this.closest('dialog').close()">×</button></div><div class="head"><span id="total"></span></div><p id="pickNote"></p><input id="search" type="search" placeholder="Поиск по модели или параметру" aria-label="Поиск">
+<select id="filter" aria-label="Источник параметров"><option>Все модели</option><option>С привязками LINK и HTS</option><option>Расчётные профили</option><option>Выбранные</option><option>HTS-001</option><option>АВТ-10 · LINK</option><option>DEXPI</option><option>Ярцево</option></select>
+<div class="row"><button class="link" id="all">Выбрать найденные</button><button class="link right" id="clear">Снять все</button></div><div id="list" class="list"></div><button class="primary" id="pickDone">Применить выбор</button></dialog><dialog id="payload" aria-label="Параметры и JSON"><div class="head"><h2>Параметры и JSON</h2><button class="close" aria-label="Закрыть" onclick="this.closest('dialog').close()">×</button></div><p id="source"></p><div id="topic"></div><div class="lower"><section><div class="head"><h2>Параметры</h2><button id="download" class="link">Скачать JSON ↓</button></div><div id="fields"></div></section>
+<section class="code"><div class="head"><strong>JSON · USEPI</strong><button id="copy" class="link">Копировать</button></div><pre id="json"></pre></section></div>
+</dialog><dialog id="editor" aria-labelledby="dlgTitle"><form id="schedule">
+<h2 id="dlgTitle">Цикл сценариев</h2><p>После последнего этапа цикл начнётся сначала. Длительность в секундах.</p>
+<div class="presets"><button type="button">Демонстрация</button><button type="button">Рабочая смена</button><button type="button">Диагностика</button></div>
+<div id="stages"></div><div class="row"><button type="button" id="add" class="link">＋ Этап</button><small class="right" id="length"></small></div>
+<div class="row actions"><button id="cancel" type="button">Отмена</button><button class="primary right">Применить и включить</button></div></form></dialog>
+<dialog id="help"><h2>Установка Signal Studio</h2><p>В Chrome или Edge откройте меню браузера и выберите установку приложения. На iPhone или iPad в Safari выберите «Поделиться» → «На экран Домой».</p><p>Дождитесь отметки о готовности офлайн. Без локального движка работают каталог, сценарии, график и выгрузка JSON. Для MQTT и OPC UA запустите движок Signal Studio на этом компьютере.</p><form method="dialog"><button>Понятно</button></form></dialog>
+<dialog id="largeMeter" aria-label="Крупный просмотр"><div class="head"><h2>Предпросмотр сигнала</h2><button class="close" aria-label="Закрыть" onclick="this.closest('dialog').close()">×</button></div><div id="largeFace"></div><p id="largeTopic"></p><div class="row"><button id="largeCopy">Скопировать топик</button><button id="largeChart" class="primary right">На главный график</button></div></dialog>
+<dialog id="library" aria-labelledby="libTitle">
+<div class="head"><h2 id="libTitle">Библиотека виджетов</h2><button aria-label="Закрыть" onclick="this.closest('dialog').close()">✕</button></div>
+<div class="libScroll">
+<div class="libSearch"><input id="bindSearch" type="search" aria-label="Поиск по каталогу" placeholder="Поиск по модели, сигналу или пути"><small id="matchCount"></small></div>
+<p id="emptyBind" hidden>Совпадений нет. Измените запрос.</p>
+<div id="bindForm">
+<div class="libFields"><label>Модель УСЕПИ<select id="modelOptions"></select></label><label>Параметр<select id="channelOptions"></select></label></div>
+<div class="libLayout"><section><div class="libSearch"><strong>Тип виджета</strong><button id="autoKind"></button></div><div id="kindGrid"></div></section>
+<section class="libPreview"><div class="panel meter" id="facePreview"></div><label>Название на панели<input id="aliasName" maxlength="60"></label><small id="bindInfo"></small><code id="bindPath"></code></section></div>
+<label class="libCheck"><input type="checkbox" id="addModel"> Включить модель в следующий запуск</label></div></div>
+<div class="libBottom"><button id="moreModels">Все модели</button><button id="bindReset">Сбросить</button><button id="bindSave" class="primary">Выбрать</button></div></dialog>
+<dialog id="uaDialog" aria-labelledby="uaTitle">
+<div class="uaTop"><div class="uaLogo"><svg width="28" height="28" viewBox="0 0 28 28" stroke="currentColor" fill="none" stroke-width="1.7"><rect x="3" y="2" width="22" height="9" rx="2"/><circle cx="8" cy="6.5" r="1"/><path d="M14 11v6m-9 5v-5h18v5m-9-5v5"/><circle cx="5" cy="24" r="2"/><circle cx="14" cy="24" r="2"/><circle cx="23" cy="24" r="2"/></svg></div><div><h2 id="uaTitle">Сервер OPC UA</h2><small>UA TCP · Чтение и подписки</small></div><span id="uaState" role="status">Подключение…</span><button aria-label="Закрыть" onclick="this.closest('dialog').close()">✕</button></div>
+<div class="uaAddress"><code id="uaURL"></code><button id="uaCopy">Копировать</button></div>
+<nav id="uaTabs" aria-label="Разделы OPC UA"><button data-ua="connect">Сервер</button><button data-ua="security">Защита</button><button data-ua="limits">Лимиты</button><button data-ua="nodes">Переменные</button><button data-ua="monitor">Диагностика</button></nav>
+<div id="uaScroll">
+<section id="ua-connect">
+<div class="uaRow"><strong>Профиль</strong><select id="uaProfile" aria-label="Профиль подключения"></select><button id="uaSave">Сохранить как…</button><button id="uaDelete">Удалить</button></div>
+<div class="uaRow" id="uaSaveBox" hidden><input id="uaProfileName" placeholder="Название профиля" maxlength="50"><button id="uaConfirmSave">Сохранить</button><button id="uaCancelSave">Отмена</button></div>
+<fieldset class="uaLock"><legend>Подключение</legend>
+<div class="uaGrid"><label>Имя сервера<input id="uaName" maxlength="80"></label><label>Путь конечной точки<input id="uaEndpointPath" maxlength="128"></label>
+<label>Сетевой интерфейс<select id="uaHost"></select></label><label>Порт TCP<input id="uaPort" type="number" min="1024" max="65535"></label></div>
+<div id="uaNetwork" class="uaNote" hidden>Другие устройства в сети смогут подключаться к этому адресу. Обязательны шифрование и доверенный сертификат клиента.</div></fieldset>
+<fieldset class="uaLock"><legend>Данные</legend><div class="uaGrid"><label>Источник<select id="uaScope"><option value="all">Весь каталог</option><option value="picked">Выбранные модели</option><option value="follow">Активный сеанс</option></select></label><label>Сценарий<select id="uaScenario"><option value="panel">Как на панели</option><option value="own">Свой режим и период</option><option value="cycle">Свой цикл</option></select></label>
+<label>Период, мс<input type="number" id="uaPeriod" min="10" max="86400000"></label><label id="uaModeLabel">Режим<select id="uaMode"></select></label></div>
+<div id="uaCycleEditor" hidden><div id="uaStages"></div><button id="uaAddStage">+ Добавить этап</button></div>
+<small id="uaSummary"></small></fieldset></section>
+<section id="ua-security" hidden>
+<fieldset class="uaLock"><legend>Канал и вход</legend>
+<div class="uaGrid"><label>Режим защиты<select id="uaProtection"><option value="local">Локальный · допускается None</option><option value="sign">Sign или SignAndEncrypt</option><option value="encrypt">Только SignAndEncrypt</option></select></label>
+<label>Политика защищённого канала<select id="uaPolicy"><option value="auto">Все три политики</option><option>Basic256Sha256</option><option>Aes128_Sha256_RsaOaep</option><option>Aes256_Sha256_RsaPss</option></select></label>
+<label>Пользователь<select id="uaAuth"><option value="anonymous">Анонимное чтение</option><option value="password">По имени и паролю</option></select></label>
+<label class="uaLogin">Имя пользователя<input id="uaUser" autocomplete="off" maxlength="128"></label>
+<label class="uaLogin">Пароль на один запуск<input id="uaPassword" type="password" autocomplete="new-password" placeholder="Не менее 12 символов" maxlength="256"></label></div>
+<small>Пароли не сохраняются в профилях. Сетевой доступ и вход по паролю требуют SignAndEncrypt.</small></fieldset>
+<fieldset><legend>Сертификаты X.509</legend><div class="uaRow"><a id="uaCert" download>Скачать сертификат сервера · DER ↓</a></div>
+<div id="uaIdentity"></div><label>Доверие одному клиенту на время запуска<input id="uaClient" type="file" accept=".pem,.crt,.cer,.der"></label><button id="uaClearClient">Убрать файл</button><p>Только открытый сертификат приложения в PEM или DER. Выбранный файл заменяет список доверия для этого запуска. Без файла используется каталог trusted сервера.</p></fieldset>
+</section>
+<section id="ua-limits" hidden><fieldset class="uaLock"><legend>Ограничения сервера</legend><div class="uaGrid">
+<label>Одновременные сессии<input type="number" id="uaSessions" min="1" max="256"><small>1–256 клиентов</small></label>
+<label>Подписки на сервере<input type="number" id="uaSubscriptions" min="1" max="2048"><small>1–2 048 подписок</small></label>
+<label>Минимальная выборка, мс<input type="number" id="uaSample" min="10" max="60000"><small>10–60 000 мс</small></label>
+<label>Ожидание Hello, с<input type="number" id="uaHello" min="1" max="120"><small>1–120 секунд</small></label></div>
+<p>Сервер согласует с клиентом интервал выборки с учётом периода генерации. Частоту уведомлений задаёт клиент в подписке.</p><button id="uaDefaults">Вернуть стандартные лимиты</button></fieldset></section>
+<section id="ua-nodes" hidden><div class="uaRow"><input id="uaSearch" type="search" placeholder="Найти переменную, путь или единицу" aria-label="Поиск переменных"><a id="uaDownload" href="/opcua?nodes=1" download>NodeId · JSON ↓</a></div><p id="uaFound"></p><div id="uaResults"></div><button id="uaNext">Ещё 50</button></section>
+<section id="ua-monitor" hidden><div id="uaMetrics"></div><p id="uaStats"></p><p id="uaFrames"></p><div id="uaLive"><small>NodeId текущего параметра</small><div class="uaLine"><code id="uaPath"></code><button id="uaNodeCopy">Копировать</button></div></div><p id="uaSince"></p><p id="uaTrust"></p></section>
+</div>
+<div class="uaFoot"><span id="uaError" role="alert"></span><small id="uaHint"></small><button id="uaAction" class="primary" disabled>Запустить сервер</button></div>
+</dialog>
+
+<script src="/wasm_exec.js"></script><script src="/instruments.js"></script><script src="/broker.js"></script><script src="/actions.js"></script><script src="/app.js"></script><script src="/library.js"></script><script src="/opc.js"></script></body></html>

@@ -1,0 +1,22 @@
+[
+  {
+    "@id": "suctionPressure",
+    "@type": "value",
+    "value": 124.7225
+  },
+  {
+    "@id": "timestamp",
+    "@type": "value",
+    "value": "2026-12-29T07:37:55.798Z"
+  },
+  {
+    "@id": "suctionPressure_unit",
+    "@type": "value",
+    "value": "kPa"
+  },
+  {
+    "@id": "quality",
+    "@type": "value",
+    "value": 100
+  }
+]

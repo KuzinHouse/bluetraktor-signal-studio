@@ -1,0 +1,72 @@
+#uaDialog{width:min(800px,96vw);padding:0;height:min(720px,94dvh);max-height:94dvh;overflow:hidden;border-radius:12px;background:#161c26;color:#e4ebf7;font:14px/1.35 Inter,Arial,sans-serif}
+#uaDialog[open]{display:flex;flex-direction:column}
+#uaDialog :is(button,input,select){padding:9px 11px;line-height:1.25;border-radius:6px;font-size:13px}
+#uaDialog :is(input,select){width:100%;background:#101620;color:#e3e9f4;border-color:#303d51}
+#uaDialog :is(input,select):disabled{opacity:1;color:#b3bed0;background:#171e29}
+#uaDialog :is(input,select,button):focus-visible{outline:2px solid #518fff;outline-offset:1px}
+#uaDialog small,#uaDialog p{font-size:12px;color:#98a7be}
+#uaDialog a{color:#75acff;text-decoration:none;font-size:13px}
+#uaDialog a:hover{text-decoration:underline}
+.uaTop,.uaFoot,.uaAddress,.uaRow,#uaTabs{display:flex;align-items:center;gap:10px;flex:none}
+.uaTop,.uaFoot{padding:16px 22px;background:#1b2330}
+.uaTop h2{font-size:18px;margin:0 0 2px;font-weight:600}
+.uaLogo{display:grid;place-items:center;width:43px;height:43px;background:#1c3458;color:#70a9ff;border-radius:10px}
+#uaState{margin-left:auto;border-radius:20px;background:#292f3b;color:#adb7c8;padding:6px 10px;font-size:12px}
+#uaState.good{color:#34d5a1;background:#123931}
+.uaAddress{background:#101620;padding:10px 22px;justify-content:space-between}
+#uaDialog code{font:12px/1.55 Consolas,monospace;overflow-wrap:anywhere;color:#a8c8f9}
+#uaTabs{overflow-x:auto;border-bottom:1px solid #30394b;gap:12px;padding:0 20px}
+#uaTabs button{font-weight:500;padding:14px 5px;background:none;border:0;border-bottom:2px solid transparent;color:#a3b1c6;border-radius:0}
+#uaTabs button[aria-current=true]{color:#70aaff;border-color:#428bff}
+#uaScroll{padding:18px 22px;overflow:auto;overscroll-behavior:contain;min-height:0;flex:1}
+.uaRow{flex-wrap:wrap;margin-bottom:12px}
+#uaDialog .uaRow :is(select,input){flex:1;min-width:130px}
+#uaDialog fieldset{display:block;min-width:0;border:1px solid #303b4c;border-radius:9px;padding:12px 16px 16px;margin:14px 0}
+#uaDialog fieldset:first-child{margin-top:0}
+#uaDialog legend{padding:0 7px;color:#dce4f3;font-weight:600}
+.uaGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 18px}
+#uaDialog label{display:grid;gap:6px;min-width:0;color:#bac6d9;font-size:13px}
+#uaDialog fieldset>small,.uaNote{display:block;margin-top:13px}
+#uaDialog .uaNote{font-size:12px;color:#f1c476}
+#uaDialog #uaClearClient,#uaAddStage{margin-top:9px}
+#uaIdentity{overflow-wrap:anywhere;font:12px/1.5 Consolas,monospace;color:#9db4d4;margin:12px 0}
+#uaStages .uaRow{margin:10px 0}
+#uaDialog #uaStages input{flex:0 1 90px;min-width:55px}
+#uaMetrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#uaMetrics div{background:#111823;padding:16px;border:1px solid #2b384c;border-radius:8px}
+#uaMetrics b{display:block;margin-top:8px;font-size:21px;font-weight:500}
+#uaResults>div{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid #2f3847;padding:10px 0}
+#uaResults code{display:block;margin-top:3px}
+#uaResults strong{font-size:13px}
+#uaResults span{min-width:0;overflow-wrap:anywhere}
+.uaFoot{border-top:1px solid #313c50}
+#uaDialog #uaAction{width:auto;flex:none;margin-left:auto;padding:11px 16px}
+#uaAction.stop{background:#39232a;color:#ffaca7;border-color:#734049}
+#uaError:empty,#uaError:not(:empty)+#uaHint{display:none}
+#uaError{margin:0;max-height:64px;overflow:auto}
+@media(max-width:620px){
+ .uaTop,.uaFoot,.uaAddress,#uaScroll{padding:12px}
+ #uaDialog .uaLogo{display:none}
+ .uaGrid{grid-template-columns:1fr}
+ #uaDialog .uaTop h2{font-size:15px}
+ #uaTabs{padding:0 9px;gap:7px}
+ #uaDialog fieldset{padding:10px}
+ #uaMetrics{grid-template-columns:repeat(2,1fr)}
+ .uaFoot{flex-wrap:wrap}
+ #uaDialog #uaAction{width:100%}
+ #uaDialog .uaRow{gap:5px}
+ #uaDialog .uaRow select{min-width:110px}
+ #uaDialog .uaRow strong{width:100%}
+ #uaDialog #uaStages input{flex-basis:61px}
+ #uaDialog #uaStages button{padding:8px}
+ #uaDialog #uaStages select{min-width:100px}
+ #uaDialog #uaHint{font-size:11px}
+ #uaState{font-size:11px}
+}
+
+#uaDialog button{flex-shrink:0}
+@media(max-width:620px){
+ #uaDialog #uaTabs{padding:0 6px;gap:3px;justify-content:space-between}
+ #uaDialog #uaTabs button{font-size:12px;padding:13px 2px}
+ #uaDialog #uaResults button,.uaAddress button{font-size:12px;padding:8px}
+}

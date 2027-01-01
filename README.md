@@ -26,12 +26,21 @@ Signal Studio имитирует работу оборудования на ва
 | Собрать панель оператора | Привязать виджеты к параметрам оборудования и сохранить панель как приложение PWA |
 
 
+## Скачать v1.0.0
+
+| Платформа | Архив | Запуск из распакованной папки |
+| --- | --- | --- |
+| Windows x64 | [Скачать ZIP](https://github.com/KuzinHouse/bluetraktor-signal-studio/releases/download/v1.0.0/bluetraktor-signal-studio-v1.0.0-windows-amd64.zip) | `.SignalStudio.exe --port 8712` |
+| Linux x64 | [Скачать TAR.GZ](https://github.com/KuzinHouse/bluetraktor-signal-studio/releases/download/v1.0.0/bluetraktor-signal-studio-v1.0.0-linux-amd64.tar.gz) | `./signal-studio --port 8712` |
+
+Откройте [Signal Studio](http://127.0.0.1:8712/) после запуска.
+
 ## Первый запуск
 
 На Windows, если в папке уже есть собранный файл, запустите в PowerShell
 
 ```powershell
-.\SignalStudio-Timestamp.exe --port 8712
+.\SignalStudio.exe --port 8712
 ```
 
 Для запуска из исходников понадобится Go 1.27.5. Каталог, веб-интерфейс и модуль WebAssembly уже входят в проект. Из корня проекта выполните

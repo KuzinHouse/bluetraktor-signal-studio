@@ -1,0 +1,91 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Test and package (${{ matrix.os }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows
+            runner: windows-latest
+            executable: SignalStudio.exe
+            format: zip
+          - os: linux
+            runner: ubuntu-latest
+            executable: signal-studio
+            format: tar.gz
+    env:
+      CGO_ENABLED: '0'
+      GOARCH: amd64
+      PACKAGE: bluetraktor-signal-studio-${{ github.ref_name }}-${{ matrix.os }}-amd64
+      EXECUTABLE: ${{ matrix.executable }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Run tests
+        run: go test ./...
+      - name: Build and smoke test
+        shell: bash
+        run: |
+          mkdir -p "dist/$PACKAGE/docs"
+          go build -trimpath -o "dist/$PACKAGE/$EXECUTABLE" .
+          "dist/$PACKAGE/$EXECUTABLE" --version
+          cp LICENSE README.md PWA.md OPC-UA.md "dist/$PACKAGE/"
+          cp -R docs/screenshots "dist/$PACKAGE/docs/"
+      - name: Create Windows ZIP
+        if: matrix.os == 'windows'
+        shell: pwsh
+        run: Compress-Archive -Path "dist/$env:PACKAGE" -DestinationPath "dist/$env:PACKAGE.zip"
+      - name: Create Linux TAR.GZ
+        if: matrix.os == 'linux'
+        shell: bash
+        run: tar -czf "dist/$PACKAGE.tar.gz" -C dist "$PACKAGE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.PACKAGE }}
+          path: dist/${{ env.PACKAGE }}.${{ matrix.format }}
+          if-no-files-found: error
+
+  publish:
+    name: Publish GitHub release
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Attach both archives
+        shell: bash
+        run: |
+          windows="dist/bluetraktor-signal-studio-$TAG-windows-amd64.zip"
+          linux="dist/bluetraktor-signal-studio-$TAG-linux-amd64.tar.gz"
+          test -s "$windows"
+          test -s "$linux"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$windows" "$linux" --clobber
+          else
+            gh release create "$TAG" "$windows" "$linux" --verify-tag --generate-notes --title "BlueTraktor Signal Studio $TAG"
+          fi

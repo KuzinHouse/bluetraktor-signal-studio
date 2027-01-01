@@ -30,7 +30,7 @@ Signal Studio имитирует работу оборудования на ва
 
 | Платформа | Архив | Запуск из распакованной папки |
 | --- | --- | --- |
-| Windows x64 | [Скачать ZIP](https://github.com/KuzinHouse/bluetraktor-signal-studio/releases/download/v1.0.0/bluetraktor-signal-studio-v1.0.0-windows-amd64.zip) | `.SignalStudio.exe --port 8712` |
+| Windows x64 | [Скачать ZIP](https://github.com/KuzinHouse/bluetraktor-signal-studio/releases/download/v1.0.0/bluetraktor-signal-studio-v1.0.0-windows-amd64.zip) | `.\SignalStudio.exe --port 8712` |
 | Linux x64 | [Скачать TAR.GZ](https://github.com/KuzinHouse/bluetraktor-signal-studio/releases/download/v1.0.0/bluetraktor-signal-studio-v1.0.0-linux-amd64.tar.gz) | `./signal-studio --port 8712` |
 
 Откройте [Signal Studio](http://127.0.0.1:8712/) после запуска.
